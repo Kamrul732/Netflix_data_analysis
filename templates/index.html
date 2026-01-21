@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Movies Dashboard (Flask)</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 16px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; }
+    h2 { margin-top: 0; }
+    .muted { color: #666; }
+  </style>
+</head>
+<body>
+  <h1>Movies Dashboard</h1>
+  <p class="muted">Rows after cleaning: {{ total_rows }} | Unique movies: {{ unique_movies }}</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Top Genres</h2>
+      <table>
+        <tr><th>Genre</th><th>Count</th></tr>
+        {% for g, c in top_genres %}
+          <tr><td>{{ g }}</td><td>{{ c }}</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Vote Category Distribution</h2>
+      <table>
+        <tr><th>Category</th><th>Count</th></tr>
+        {% for cat, c in vote_dist %}
+          <tr><td>{{ cat }}</td><td>{{ c }}</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Top 10 Movies by Popularity</h2>
+      <table>
+        <tr><th>Title</th><th>Year</th><th>Popularity</th><th>Votes</th></tr>
+        {% for m in top_movies %}
+          <tr>
+            <td>{{ m.Title }}</td>
+            <td>{{ m.Release_Date }}</td>
+            <td>{{ "%.2f"|format(m.Popularity) }}</td>
+            <td>{{ m.Vote_Count }}</td>
+          </tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Top Years by # Movies</h2>
+      <table>
+        <tr><th>Year</th><th>Unique Movies</th></tr>
+        {% for y, c in years %}
+          <tr><td>{{ y }}</td><td>{{ c }}</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+</body>
+</html>
